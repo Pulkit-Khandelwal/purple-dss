@@ -3,7 +3,7 @@
 <!-- purple-dss-current:start -->
 ## Current service: purple 0.3.0
 
-The service uses **Purple MRI Docker 1.2.0** to process one adult ex vivo
+The service uses **Purple MRI Docker 1.2.1** to process one adult ex vivo
 hemisphere per submission: tissue segmentation, cortical reconstruction and
 seven atlas merges with detailed MTL and subcortical structures.
 
