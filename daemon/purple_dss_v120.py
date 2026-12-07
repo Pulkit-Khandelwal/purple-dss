@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Purple DSS 0.3.0: explicit contrast/hemisphere, Docker 1.2.0, six downloads."""
+"""Purple DSS 0.3.0: explicit contrast/hemisphere, Docker 1.2.1, six downloads."""
 import argparse
 import contextlib
 import datetime
@@ -20,8 +20,8 @@ import time
 import zipfile
 
 VERSION = '0.3.0'
-IMAGE = 'pulks/docker_purple_mri@sha256:c8df848d4649c1c0a8f8a7ccf7911ac5bd5df86442ff0e66eaf5f3dd2ce9558d'
-IMAGE_ID = 'sha256:fdd1e9eca00da2032aadeba8e0cbbc28bbd44b068e91249bbcf723fd9e102f3a'
+IMAGE = 'pulks/docker_purple_mri@sha256:e39b799b305181f1ae7d0c9de491962b35f25a931b4b9b5bafb61680170818b2'
+IMAGE_ID = 'sha256:0fe139f16cdf97d570e58936f91d4a83c5a688c30fb8e603cd9af8ce24b34563'
 TAGS = {'InputMRI_'+c.upper()+'_'+h.upper(): (c, h)
         for c in ('t2w', 'ciss', 'flash', 't2star') for h in ('lh', 'rh')}
 ATLAS = {
@@ -98,11 +98,11 @@ def docker(mounts, command, gpu=False, root=False, stdin=None, log=None, env=())
 def preflight(needs_dss=False):
     require(shutil.which('docker'), 'docker not found')
     actual = run(['docker', 'image', 'inspect', IMAGE, '--format', '{{.Id}}']).strip()
-    require(actual == IMAGE_ID, 'Docker release image differs from the tested v1.2.0 image')
+    require(actual == IMAGE_ID, 'Docker release image differs from the tested v1.2.1 image')
     if needs_dss:
         require(shutil.which('itksnap-wt'), 'itksnap-wt not found')
         require(license_path().is_file(), 'FreeSurfer license missing')
-    print('PREFLIGHT PASS: pinned Docker v1.2.0', flush=True)
+    print('PREFLIGHT PASS: pinned Docker v1.2.1', flush=True)
 
 def license_path():
     return Path(os.environ.get('FS_LICENSE_HOST', '/data/pulkit/exvivo_reg_reconstruct/freesurfer_installation/freesurfer/license.txt'))
